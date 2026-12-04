@@ -1,6 +1,11 @@
 name: ZN-M2 LiBwrt 6.12 NSS （eBPF）
 
 on:
+  schedule:
+    # Weekly Monday 19:00 Asia/Shanghai (11:00 UTC). The mature LiBwrt line
+    # builds on Friday; a separate day keeps the experimental variant from
+    # competing with it for the same upstream and cache resources.
+    - cron: "0 11 * * 1"
   workflow_dispatch:
     inputs:
       publish_preview:
@@ -36,8 +41,18 @@ jobs:
     steps:
       - id: flag
         env:
+          EVENT: ${{ github.event_name }}
           PREVIEW: ${{ inputs.publish_preview }}
-        run: printf 'enabled=%s\n' "$PREVIEW" >> "$GITHUB_OUTPUT"
+        run: |
+          set -euo pipefail
+          # A scheduled run only refreshes the artifact. A preview release is
+          # still gated on an explicit dispatch after device validation; the
+          # shared publisher also refuses to create a preview from a schedule.
+          enabled=false
+          if [[ "$EVENT" == workflow_dispatch && "$PREVIEW" == true ]]; then
+            enabled=true
+          fi
+          printf 'enabled=%s\n' "$enabled" >> "$GITHUB_OUTPUT"
 
   publish:
     needs: [build, publication]

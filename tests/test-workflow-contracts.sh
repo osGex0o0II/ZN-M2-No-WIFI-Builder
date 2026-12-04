@@ -205,6 +205,24 @@ for spec in \
 		fail "$file cannot publish a release"
 done
 
+# Every published variant must be rebuilt weekly. The four mature lines run
+# their own cron; the two eBPF wrappers reuse the same reusable build, but the
+# trigger has to live on the entry workflow or GitHub never schedules them.
+for wf in \
+	zn-m2-256m-main-router.yml \
+	zn-m2-256m-6.18.yml \
+	zn-m2-256m-viking-nss.yml \
+	zn-m2-256m-fanchmwrt-fwx.yml \
+	zn-m2-libwrt-6.12-nss-ebpf.yml \
+	zn-m2-immortalwrt-6.18-ppe-ebpf.yml; do
+	path="$ROOT_DIR/.github/workflows/$wf"
+	[ -f "$path" ] || fail "missing scheduled workflow $wf"
+	grep -Fq '  schedule:' "$path" ||
+		fail "$wf has no weekly schedule trigger"
+	grep -Fq -- '- cron: "' "$path" ||
+		fail "$wf has no cron expression"
+done
+
 PUBLISH="$ROOT_DIR/.github/workflows/publish-profile.yml"
 [ -f "$PUBLISH" ] || fail "shared release workflow is missing"
 grep -Fq 'gh release create' "$PUBLISH" ||

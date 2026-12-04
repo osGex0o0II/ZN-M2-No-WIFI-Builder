@@ -10,10 +10,14 @@
 | ImmortalWrt 6.18 PPE | `zn-m2-256m-6.18.yml` | `firmware_release` |
 | ImmortalWrt 6.18 NSS | `zn-m2-256m-viking-nss.yml` | `publish` |
 | FanchmWrt 6.12 FWX | `zn-m2-256m-fanchmwrt-fwx.yml` | `publish` |
+| LiBwrt 6.12 NSS （eBPF） | `zn-m2-libwrt-6.12-nss-ebpf.yml` | `publish_preview` |
+| ImmortalWrt 6.18 PPE （eBPF） | `zn-m2-immortalwrt-6.18-ppe-ebpf.yml` | `publish_preview` |
 
-前两条构建线在各自的工作流中执行完整构建，统一调用 `publish-mature.yml` 发布与清理旧版本；后两条使用 `build-profile.yml` 和 `publish-profile.yml`。
+前两条构建线在各自的工作流中执行完整构建，统一调用 `publish-mature.yml` 发布与清理旧版本；Viking NSS 与 FanchmWrt FWX 使用 `build-profile.yml` 和 `publish-profile.yml`。两条 eBPF 入口只负责绑定 Profile 与调度，编译仍复用对应原版线的可复用工作流。
 
-手动触发默认不发布 Release，只有启用对应参数才会发布。每周计划构建可自动发布；前两条在 Pull Request 中还执行构建验证。不要把构建 Artifact 与公开 Release 混为一谈。
+六条线都有每周计划，时间为 Asia/Shanghai 晚间：LiBwrt 原版周五、PPE 原版周六、Viking 与 Fanch 周日，LiBwrt eBPF 周一、PPE eBPF 周二。
+
+手动触发默认不发布 Release，只有启用对应参数才会发布。四条原版线的每周计划构建会自动发布 Release；两条 eBPF 变体的计划构建只输出 Artifact，Pre-release 仍需手动启用 `publish_preview` 并完成真机检查。前两条在 Pull Request 中还执行构建验证。不要把构建 Artifact 与公开 Release 混为一谈。
 
 前两条构建线在 `Compile` Job 的 `Export build flags` 步骤中把发布决策解析为 `firmware_release` 输出，`publish` Job 只读取 `needs.build.outputs.firmware_release`。不要在可复用工作流调用者的 job 级 `if` 中直接判断 `inputs.*`：该表达式可能不生效，导致发布被静默跳过。
 
@@ -21,7 +25,7 @@
 
 ## eBPF 测试变体
 
-两条 eBPF 入口各自绑定一个 Profile，分别复用 LiBwrt 与 PPE 成熟工作流的编译矩阵。原版延用原来的调度策略。eBPF 入口可手动构建，默认输出 Artifact。默认分支上的手动发布参数只生成 Pre-release，维护者在完成真机检查后才启用它。发布清理按完整标签后缀及发布类型匹配。
+两条 eBPF 入口各自绑定一个 Profile，分别复用 LiBwrt 与 PPE 成熟工作流的编译矩阵。原版延用原来的调度策略。eBPF 入口每周随计划任务构建，与手动构建一样默认只输出 Artifact；发布仍需手动启用 `publish_preview`，默认分支上的该参数只生成 Pre-release，维护者在完成真机检查后才启用它。发布清理按完整标签后缀及发布类型匹配。
 
 PR 通过现有两个必需检查汇总适用的原版和 eBPF 构建。共享 Honk 包只影响 eBPF 矩阵。修改基线配置、适配器或依赖时检查该基线的两个编译结果。真机测试说明见 [Honk + Doona](honk-doona.md)。
 

@@ -18,12 +18,13 @@ write_upstream_patch() {
 	cat > "$TMP_DIR/$PATCH_PATH" <<EOF
 --- a/src/svr-auth.c
 +++ b/src/svr-auth.c
-@@ -124,7 +124,7 @@ void recv_msg_userauth_request() {
+@@ -122,7 +122,8 @@ void recv_msg_userauth_request() {
 ${patch_context}${tab}${tab}${tab}${tab}AUTH_METHOD_NONE_LEN) == 0) {
 ${patch_context}${tab}${tab}TRACE(("recv_msg_userauth_request: 'none' request"))
 ${patch_context}${tab}${tab}if (valid_user
 -${tab}${tab}${tab}${tab}&& svr_opts.allowblankpass
-+${tab}${tab}${tab}${tab}&& (svr_opts.allowblankpass || !strcmp(ses.authstate.pw_name, "root"))
++${tab}${tab}${tab}${tab}&& (svr_opts.allowblankpass
++${tab}${tab}${tab}${tab}${tab}|| (!svr_opts.multiauthmethod && !strcmp(ses.authstate.pw_name, "root")))
 ${patch_context}${tab}${tab}${tab}${tab}&& !svr_opts.noauthpass
 ${patch_context}${tab}${tab}${tab}${tab}&& !(svr_opts.norootpass && ses.authstate.pw_uid == 0)${trailing_space}
 ${patch_context}${tab}${tab}${tab}${tab}&& ses.authstate.pw_passwd[0] == '\0')${trailing_space}

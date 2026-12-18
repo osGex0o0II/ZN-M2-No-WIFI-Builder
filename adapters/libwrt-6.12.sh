@@ -30,7 +30,7 @@ LEDS_FILE="target/linux/qualcommax/ipq60xx/base-files/etc/board.d/01_leds"
 QUALCOMMAX_MAKEFILE="target/linux/qualcommax/Makefile"
 IPQ60XX_TARGET_MAKEFILE="target/linux/qualcommax/ipq60xx/target.mk"
 DROPBEAR_BLANK_ROOT_PATCH="package/network/services/dropbear/patches/600-allow-blank-root-password.patch"
-DROPBEAR_BLANK_ROOT_PATCH_SHA256="309ab82c4656d9f8b9519cd0e59a9a82e1d9ae4838daef2a9b10fe55ed213ac4"
+DROPBEAR_BLANK_ROOT_PATCH_SHA256="68d94590639317821412a1bab1d0f6e88036e25dcaa7b7b4cd19854b1ddeeda4"
 QUALCOMMAX_NETWORK_DEFAULT="target/linux/qualcommax/base-files/etc/uci-defaults/991_set-network.sh"
 QUALCOMMAX_NETWORK_DEFAULT_SHA256="da8f39e259d537f2feb2522503fa2b408824f335f84bdf619d8ea11eed33eec0"
 

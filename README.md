@@ -34,7 +34,7 @@ ZN-M2 No WIFI 是面向兆能 ZN-M2 的纯有线 OpenWrt 固件。四个固件�
 | **LiBwrt 6.12 NSS** | `LiBwrt/LibWrt` | `25.12-nss` | 6.12 | NSS + ECM | Aurora；HomeProxy + sing-box |
 | **ImmortalWrt 6.18 PPE** | `VIKINGYFY/immortalwrt` | `owrt` | 6.18 | PPE + EDMA | Aurora；HomeProxy + sing-box |
 | **ImmortalWrt 6.18 NSS** | `VIKINGYFY/immortalwrt` | `main` | 6.18 | NSS + ECM | Aurora；HomeProxy + sing-box |
-| **FanchmWrt 6.12 FWX** | `osGex0o0II/FanchmWrt` | `codex/zn-m2-25.12.6` | 6.12 | FWX / Shortcut-FE | 上游原生；不含 HomeProxy |
+| **FanchmWrt 6.12 FWX** | `osGex0o0II/FanchmWrt` | `codex/zn-m2-25.12.7` | 6.12 | FWX / Shortcut-FE | 上游原生；不含 HomeProxy |
 
 eBPF 变体把代理从 HomeProxy + sing-box 换成 Honk + Doona，数据面走 eBPF；上游、内核、加速栈与对应原版线一致，因此只在原版线稳定后作为测试变体发布 Pre-release。
 

@@ -219,8 +219,8 @@ for wf in \
 	[ -f "$path" ] || fail "missing scheduled workflow $wf"
 	grep -Fq '  schedule:' "$path" ||
 		fail "$wf has no weekly schedule trigger"
-	grep -Fq -- '- cron: "' "$path" ||
-		fail "$wf has no cron expression"
+	grep -Fq -- '- cron: "0 12 * * 5"' "$path" ||
+		fail "$wf is not on the unified Friday 20:00 schedule"
 done
 
 PUBLISH="$ROOT_DIR/.github/workflows/publish-profile.yml"
@@ -393,4 +393,14 @@ for dispatcher in \
     in_build { print }
   ' "$dispatcher" | grep -Fq 'contents: write' ||
     fail "$(basename "$dispatcher") build job does not raise permissions above the reusable workflow's publish job"
+  grep -Fq 'if [[ "$EVENT" == schedule ]]; then' "$dispatcher" ||
+    fail "$(basename "$dispatcher") does not publish a Pre-release on scheduled builds"
+  grep -Fq 'elif [[ "$EVENT" == workflow_dispatch && "$PREVIEW" == true ]]; then' "$dispatcher" ||
+    fail "$(basename "$dispatcher") lost its manual preview opt-in"
 done
+
+# Scheduled eBPF builds publish previews from main; the shared publisher must
+# no longer reject them as a workflow_dispatch-only operation.
+if grep -Fq 'test "$GITHUB_EVENT_NAME" = workflow_dispatch' "$PUBLISH"; then
+  fail "shared preview publisher rejects scheduled eBPF releases"
+fi

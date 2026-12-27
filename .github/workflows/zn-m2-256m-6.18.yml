@@ -8,9 +8,8 @@ on:
         type: boolean
         default: false
   schedule:
-    # Weekly Saturday 19:00 Asia/Shanghai (11:00 UTC), staggered from the
-    # 6.12 Friday build so the two 90-minute builds do not compete.
-    - cron: "0 11 * * 6"
+    # Weekly Friday 20:00 Asia/Shanghai (12:00 UTC), shared by all six lines.
+    - cron: "0 12 * * 5"
   push:
     branches: [main]
     # Production builds only for firmware inputs, not tests or release metadata.

@@ -8,8 +8,8 @@ on:
         type: boolean
         default: false
   schedule:
-    # Weekly Friday 19:00 Asia/Shanghai (11:00 UTC).
-    - cron: "0 11 * * 5"
+    # Weekly Friday 20:00 Asia/Shanghai (12:00 UTC), shared by all six lines.
+    - cron: "0 12 * * 5"
   push:
     branches: [main]
     # Production builds only for firmware inputs, not tests or release metadata.

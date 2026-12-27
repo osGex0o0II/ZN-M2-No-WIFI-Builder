@@ -9,7 +9,7 @@ ZN-M2 No WIFI 提供四条原版构建线和两条 eBPF 测试变体。它们共
 | **LiBwrt 6.12 NSS** | `libwrt-25.12-nss` | `LiBwrt/LibWrt` / `25.12-nss` | 6.12 | NSS + ECM | Aurora；HomeProxy + sing-box | 主力线，成熟软件栈与 NSS 转发 |
 | **ImmortalWrt 6.18 PPE** | `immortalwrt-viking-owrt-ppe` | `VIKINGYFY/immortalwrt` / `owrt` | 6.18 | PPE + EDMA | Aurora；HomeProxy + sing-box | 主力线，降低 NSS 常驻开销 |
 | **ImmortalWrt 6.18 NSS** | `immortalwrt-viking-main-nss` | `VIKINGYFY/immortalwrt` / `main` | 6.18 | NSS + ECM | Aurora；HomeProxy + sing-box | 6.18 内核与 NSS 组合 |
-| **FanchmWrt 6.12 FWX** | `fanchmwrt-25.12` | `osGex0o0II/FanchmWrt` / `codex/zn-m2-25.12.6` | 6.12 | FWX / Shortcut-FE | 上游原生；不包含 HomeProxy | 保留上游原生界面与包集 |
+| **FanchmWrt 6.12 FWX** | `fanchmwrt-25.12` | `osGex0o0II/FanchmWrt` / `codex/zn-m2-25.12.7` | 6.12 | FWX / Shortcut-FE | 上游原生；不包含 HomeProxy | 保留上游原生界面与包集 |
 
 ## eBPF 测试变体
 

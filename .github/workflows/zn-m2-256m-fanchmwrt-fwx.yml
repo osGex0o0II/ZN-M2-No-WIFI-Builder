@@ -2,8 +2,8 @@ name: ZN-M2 FanchmWrt 6.12 FWX
 
 on:
   schedule:
-    # Sunday 22:00 Asia/Shanghai, the last scheduled profile build.
-    - cron: "0 14 * * 0"
+    # Weekly Friday 20:00 Asia/Shanghai (12:00 UTC), shared by all six lines.
+    - cron: "0 12 * * 5"
   push:
     branches: [main]
     paths:

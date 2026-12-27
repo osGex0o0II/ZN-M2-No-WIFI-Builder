@@ -60,7 +60,8 @@ jobs:
           (cd release && sha256sum --check SHA256SUMS)
           release_flags=(--latest)
           if [ "$PREVIEW" = true ]; then
-            test "$GITHUB_EVENT_NAME" = workflow_dispatch
+            # Weekly scheduled builds publish eBPF Pre-releases; manual
+            # dispatches opt in through the entry workflow's preview flag.
             test "$GITHUB_REF" = refs/heads/main
             grep -Fxq 'Software policy: aurora-honk' release/BUILD-MANIFEST.txt
             release_flags=(--prerelease --latest=false)

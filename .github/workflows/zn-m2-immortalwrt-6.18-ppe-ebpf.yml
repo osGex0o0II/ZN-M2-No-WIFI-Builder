@@ -2,13 +2,12 @@ name: ZN-M2 ImmortalWrt 6.18 PPE （eBPF）
 
 on:
   schedule:
-    # Weekly Tuesday 19:00 Asia/Shanghai (11:00 UTC), one day after the
-    # LiBwrt eBPF build and three days after the mature PPE line.
-    - cron: "0 11 * * 2"
+    # Weekly Friday 20:00 Asia/Shanghai (12:00 UTC), shared by all six lines.
+    - cron: "0 12 * * 5"
   workflow_dispatch:
     inputs:
       publish_preview:
-        description: Publish an opt-in preview after device validation
+        description: Publish a preview release from this manual build (scheduled builds publish automatically)
         type: boolean
         default: false
 
@@ -44,11 +43,13 @@ jobs:
           PREVIEW: ${{ inputs.publish_preview }}
         run: |
           set -euo pipefail
-          # A scheduled run only refreshes the artifact. A preview release is
-          # still gated on an explicit dispatch after device validation; the
-          # shared publisher also refuses to create a preview from a schedule.
+          # Weekly scheduled builds publish a fresh Pre-release, matching the
+          # mature lines' Release cadence. A manual dispatch still has to opt
+          # in explicitly so ad-hoc builds stay artifact-only.
           enabled=false
-          if [[ "$EVENT" == workflow_dispatch && "$PREVIEW" == true ]]; then
+          if [[ "$EVENT" == schedule ]]; then
+            enabled=true
+          elif [[ "$EVENT" == workflow_dispatch && "$PREVIEW" == true ]]; then
             enabled=true
           fi
           printf 'enabled=%s\n' "$enabled" >> "$GITHUB_OUTPUT"

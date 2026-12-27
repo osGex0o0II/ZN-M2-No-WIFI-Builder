@@ -36,8 +36,8 @@ grep -Fq 'schedule) release=true ;;' "$WF_618" ||
 	fail "6.18 scheduled builds must publish their own release"
 grep -Fq 'schedule:' "$WF_618" ||
 	fail "6.18 workflow has no weekly schedule"
-grep -Fq 'cron: "0 11 * * 6"' "$WF_618" ||
-	fail "6.18 schedule is not staggered from the 6.12 build"
+grep -Fq 'cron: "0 12 * * 5"' "$WF_618" ||
+	fail "6.18 schedule is not aligned with the unified Friday build"
 grep -Fq 'pull_request:' "$WF_618" ||
 	fail "6.18 workflow does not validate pull requests"
 # Release creation and pruning now live in the shared publisher. Verify both
